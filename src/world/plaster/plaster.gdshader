@@ -15,12 +15,33 @@ uniform float relief : hint_range(0.0, 2.0) = 1.0;
 // From 0, dry, to 1, all wet
 uniform float wetness : hint_range(0.0, 1.0) = 0.4;
 
+// How far the dirt has run down, from 0, clean, to 1
+uniform float dirt : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 dirt_color : source_color = vec3(0.4, 0.22, 0.12);
+// The dirt starts here, in meters from the ground
+uniform float ceiling_height = 3.0;
+// Many thin columns: a noise texture that is read along one line
+uniform sampler2D streaks : repeat_enable, filter_linear_mipmap;
+
 varying vec3 world_position;
 varying vec3 world_normal;
 
 void vertex() {
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize(mat3(MODEL_MATRIX) * NORMAL);
+}
+
+// How much dirt there is at a point of a wall, from 0 to 1
+float dirt_at(vec2 meters, float fallen) {
+	// The drops do not fall in a straight line
+	float x = meters.x + (texture(damp, meters / 2.0).r - 0.5) * 0.04;
+	// The same number in all the column: how far its drop gets
+	float luck = texture(streaks, vec2(x / 3.0, 0.5)).r;
+	float reach = smoothstep(0.3, 1.0, luck) * dirt * ceiling_height;
+	// 1 at the ceiling, 0 where the drop is now
+	float trail = 1.0 - smoothstep(0.0, reach + 0.01, fallen);
+	// The long drops carry more dirt than the short ones
+	return trail * smoothstep(0.0, 1.2, reach);
 }
 
 void fragment() {
@@ -42,6 +63,12 @@ void fragment() {
 	ALBEDO = texture(diffuse, uv).rgb * mix(1.0, 0.35, water);
 	ROUGHNESS = mix(maps.g, 0.25, water);
 	AO = maps.r;
+
+	// Only the walls: on the floor and the ceiling nothing runs down
+	float wall = 1.0 - step(0.5, side.y);
+	float stain = dirt_at(meters, ceiling_height - world_position.y) * wall;
+	ALBEDO *= mix(vec3(1.0), dirt_color, stain);
+	ROUGHNESS = mix(ROUGHNESS, 0.35, stain);
 
 	// The water fills the small holes: there is less relief under it
 	vec2 slope = (texture(normals, uv).rg * 2.0 - 1.0) * relief * mix(1.0, 0.3, water);

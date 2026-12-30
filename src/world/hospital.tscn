@@ -4,6 +4,8 @@
 [ext_resource type="Environment" uid="uid://b7v8t42smb2jx" path="res://src/world/night.tres" id="1_lvdjk"]
 [ext_resource type="PackedScene" uid="uid://cjeu86dhca7xn" path="res://src/world/corridor.tscn" id="1_sdxrm"]
 [ext_resource type="PackedScene" uid="uid://db4a001opu1vf" path="res://src/player/player.tscn" id="4_tk50n"]
+[ext_resource type="Script" uid="uid://c0tdk5ysm0ey6" path="res://src/world/decay.gd" id="5_l1jin"]
+[ext_resource type="Material" uid="uid://bbw4jp05d15ev" path="res://src/world/plaster/plaster.tres" id="6_wtjd8"]
 
 [node name="Hospital" type="Node3D" unique_id=1132350210]
 
@@ -20,3 +22,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.8
 
 [node name="Player" parent="." unique_id=745644759 instance=ExtResource("4_tk50n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+
+[node name="Decay" type="Node" parent="." unique_id=1654999988]
+script = ExtResource("5_l1jin")
+material = ExtResource("6_wtjd8")
