@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://bsonpror4mw5y"]
+[gd_scene format=3 uid="uid://b65y82m4vnx67"]
 
 [ext_resource type="PackedScene" uid="uid://cqvkjeotl2csm" path="res://src/world/room.tscn" id="1_46gat"]
 [ext_resource type="Environment" uid="uid://b7v8t42smb2jx" path="res://src/world/night.tres" id="1_lvdjk"]
-[ext_resource type="PackedScene" uid="uid://4hmj1uhakalw" path="res://src/world/corridor.tscn" id="1_sdxrm"]
+[ext_resource type="PackedScene" uid="uid://cjeu86dhca7xn" path="res://src/world/corridor.tscn" id="1_sdxrm"]
 [ext_resource type="PackedScene" uid="uid://db4a001opu1vf" path="res://src/player/player.tscn" id="4_tk50n"]
 
 [node name="Hospital" type="Node3D" unique_id=1132350210]

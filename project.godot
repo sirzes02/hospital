@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Hospital"
-run/main_scene="uid://bsonpror4mw5y"
+run/main_scene="res://src/world/hospital.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [debug]

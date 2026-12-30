@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cxkvvgqm0n5aj"]
+
+[ext_resource type="Script" uid="uid://cub7yptgni61w" path="res://src/props/lamp/lamp.gd" id="1_as80q"]
+[ext_resource type="Shader" uid="uid://c4ngardwotriy" path="res://src/props/lamp/lamp.gdshader" id="1_csggj"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0inxt"]
+frequency = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_lnj66"]
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0inxt"]
+width = 256
+height = 64
+noise = SubResource("FastNoiseLite_lnj66")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_csggj"]
+render_priority = 0
+shader = ExtResource("1_csggj")
+shader_parameter/color = Color(0.4, 1, 0.6, 1)
+shader_parameter/brightness = 1.2
+shader_parameter/gas = SubResource("NoiseTexture2D_0inxt")
+
+[sub_resource type="QuadMesh" id="QuadMesh_csggj"]
+material = SubResource("ShaderMaterial_csggj")
+size = Vector2(0.8, 0.16)
+
+[node name="Lamp" type="Node3D" unique_id=183924753]
+script = ExtResource("1_as80q")
+noise = SubResource("FastNoiseLite_0inxt")
+
+[node name="Glass" type="MeshInstance3D" parent="." unique_id=191818571]
+gi_mode = 0
+mesh = SubResource("QuadMesh_csggj")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1475214925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
+light_color = Color(0.4, 1, 0.6, 1)
+light_energy = 0.4
+shadow_enabled = true
+omni_range = 6.0

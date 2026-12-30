@@ -16,7 +16,7 @@ At the end: a gray room to walk through with a flashlight.
 
 At the end: the gray room is no longer gray.
 
-- [ ] 5. A light that flickers: `fragment`, `TIME`, `uniform`, noise
+- [x] 5. A light that flickers: `fragment`, `TIME`, `uniform`, noise
 - [ ] 6. A wet wall: PBR, normal and roughness maps, mixing textures
 - [ ] 7. Dirt that appears: UV, world coordinates, masks
 - [ ] 8. A curtain that moves: `vertex`, normals

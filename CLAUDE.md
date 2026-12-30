@@ -42,6 +42,7 @@ Do not add exercises or questions about the lesson at the end. Installs are give
 - Comments are short and in simple English. `##` documents, `#` explains.
 - Tests go in `test/unit/test_<file>.gd`.
 - Conventional Commits, checked by a hook: `feat(player): walk around the room`.
+- Do not rename or edit scenes while Santi has Godot open: the editor saves its old version, and gives new UIDs.
 - Never edit `addons/gut`. Assets from outside go in `CREDITS.md` with their license.
 
 ## Commands
@@ -52,7 +53,9 @@ Do not add exercises or questions about the lesson at the end. Installs are give
 
 ## Where we are (2026-12-30)
 
-The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Lesson 1 is done: the closed room, the player, the flashlight and 16 tests. The first model, a bed, is in the room, and the light bounces (SDFGI). Lessons 2 (the battery on the screen) and 3 (a door) are done. Next, lesson 4: a corridor and two rooms.
+Phase 1 is done (lessons 1 to 4): two rooms, a corridor, doors, the player and a flashlight with its battery. The first
+model, a bed, is in the rooms, and the light bounces (SDFGI). Lesson 5, a lamp that flickers with
+its own shader, is done too. Next, lesson 6: a wet concrete wall.
 Santi looks forward to using real models (phase 3).
 
 Update this section when a lesson is committed.
