@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bs1dyyyt83ars"]
+
+[ext_resource type="Script" uid="uid://d3utcs15fj5if" path="res://src/ui/hud.gd" id="1_xir4d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xir4d"]
+bg_color = Color(0, 0, 0, 0.5019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j00wr"]
+bg_color = Color(0.8509804, 0.8509804, 0.8, 1)
+
+[node name="Hud" type="CanvasLayer" unique_id=1115817745]
+script = ExtResource("1_xir4d")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1331539711]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 204.0
+grow_vertical = 0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Battery" type="ProgressBar" parent="Margin" unique_id=1078441834]
+custom_minimum_size = Vector2(180, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_xir4d")
+theme_override_styles/fill = SubResource("StyleBoxFlat_j00wr")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false

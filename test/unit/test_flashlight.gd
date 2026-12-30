@@ -46,3 +46,23 @@ func test_does_not_turn_on_without_battery() -> void:
 	flashlight.drain(11.0)
 	flashlight.toggle()
 	assert_false(flashlight.visible)
+
+
+func test_says_when_the_battery_changes() -> void:
+	watch_signals(flashlight)
+	flashlight.toggle()
+	flashlight.drain(5.0)
+	assert_signal_emitted_with_parameters(flashlight, "charge_changed", [0.5])
+
+
+func test_says_nothing_while_it_is_off() -> void:
+	watch_signals(flashlight)
+	flashlight.drain(5.0)
+	assert_signal_not_emitted(flashlight, "charge_changed")
+
+
+func test_the_battery_stays_between_empty_and_full() -> void:
+	flashlight.charge = 3.0
+	assert_eq(flashlight.charge, 1.0)
+	flashlight.charge = -3.0
+	assert_eq(flashlight.charge, 0.0)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://db4a001opu1vf"]
 
 [ext_resource type="Script" uid="uid://dmb6gihg4u2e2" path="res://src/player/player.gd" id="1_4anbu"]
+[ext_resource type="PackedScene" uid="uid://bs1dyyyt83ars" path="res://src/ui/hud.tscn" id="2_mf2ua"]
 [ext_resource type="Script" uid="uid://dokfp180bsbme" path="res://src/player/flashlight.gd" id="2_rxibo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qnmj6"]
@@ -9,6 +10,8 @@ height = 1.8
 
 [node name="Player" type="CharacterBody3D" unique_id=745644759]
 script = ExtResource("1_4anbu")
+
+[node name="Hud" parent="." unique_id=1115817745 instance=ExtResource("2_mf2ua")]
 
 [node name="Body" type="CollisionShape3D" parent="." unique_id=1257380365]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -29,3 +32,5 @@ spot_range = 12.0
 spot_angle = 28.0
 script = ExtResource("2_rxibo")
 metadata/_custom_type_script = "uid://dokfp180bsbme"
+
+[connection signal="charge_changed" from="Head/Flashlight" to="Hud" method="show_charge"]
