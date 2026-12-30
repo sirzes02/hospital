@@ -22,10 +22,10 @@ func test_has_its_nodes() -> void:
 	assert_true(player.get_node_or_null("Head/Flashlight") is Flashlight)
 
 
-func test_holds_the_flashlight_near_the_eyes() -> void:
+func test_holds_the_flashlight_away_from_the_eyes() -> void:
 	var camera: Camera3D = player.get_node("Head/Camera")
 	var flashlight: Flashlight = player.get_node("Head/Flashlight")
-	assert_between(camera.position.distance_to(flashlight.position), 0.1, 0.5)
+	assert_between(camera.position.distance_to(flashlight.position), 0.3, 0.9)
 
 
 func test_forward_is_minus_z() -> void:

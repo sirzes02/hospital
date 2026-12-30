@@ -55,7 +55,8 @@ Do not add exercises or questions about the lesson at the end. Installs are give
 
 Phase 1 is done (lessons 1 to 4): two rooms, a corridor, doors, the player and a flashlight with its battery. The first
 model, a bed, is in the rooms, and the light bounces (SDFGI). Lesson 5, a lamp that flickers with
-its own shader, is done too. Next, lesson 6: a wet concrete wall.
+its own shader, is done too. Lesson 6 too: the walls are old plaster with damp
+stains, and the flashlight is held low so that the shadows climb the walls. Next, lesson 7: dirt that runs down them.
 Santi looks forward to using real models (phase 3).
 
 Update this section when a lesson is committed.
