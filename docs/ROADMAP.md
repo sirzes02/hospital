@@ -20,7 +20,7 @@ At the end: the gray room is no longer gray.
 - [x] 6. A wet wall: PBR, normal and roughness maps, mixing textures
 - [x] 7. Dirt that appears: UV, world coordinates, masks
 - [x] 8. A curtain that moves: `vertex`, normals
-- [ ] 9. The camera: screen texture, grain, vignette, distortion
+- [x] 9. The camera: screen texture, grain, vignette, distortion
 
 ## Phase 3: a room with final quality
 

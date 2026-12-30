@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dmb6gihg4u2e2" path="res://src/player/player.gd" id="1_4anbu"]
 [ext_resource type="PackedScene" uid="uid://hnn668i7fgp1" path="res://src/ui/hud.tscn" id="2_mf2ua"]
 [ext_resource type="Script" uid="uid://dokfp180bsbme" path="res://src/player/flashlight.gd" id="2_rxibo"]
+[ext_resource type="PackedScene" uid="uid://br4nx88jftibb" path="res://src/player/lens/lens.tscn" id="4_244u8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qnmj6"]
 radius = 0.3
@@ -36,4 +37,7 @@ metadata/_custom_type_script = "uid://dokfp180bsbme"
 [node name="Reach" type="RayCast3D" parent="Head" unique_id=268570133]
 target_position = Vector3(0, 0, -1.8)
 
+[node name="Lens" parent="." unique_id=2111122573 instance=ExtResource("4_244u8")]
+
 [connection signal="charge_changed" from="Head/Flashlight" to="Hud" method="show_charge"]
+[connection signal="charge_changed" from="Head/Flashlight" to="Lens" method="show_charge"]

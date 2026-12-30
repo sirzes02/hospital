@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://br4nx88jftibb"]
+
+[ext_resource type="Script" uid="uid://xgofxq1ig6ke" path="res://src/player/lens/lens.gd" id="1_1ivk4"]
+[ext_resource type="Shader" uid="uid://d11slgx2csu7e" path="res://src/player/lens/lens.gdshader" id="2_d73jb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ivk4"]
+shader = ExtResource("2_d73jb")
+shader_parameter/fear = 0.0
+shader_parameter/bulge = 0.06
+shader_parameter/color_split = 0.006
+shader_parameter/grain = 0.04
+shader_parameter/vignette = 0.5
+
+[node name="Lens" type="CanvasLayer" unique_id=2111122573]
+layer = 0
+script = ExtResource("1_1ivk4")
+
+[node name="Screen" type="ColorRect" parent="." unique_id=2098872626]
+material = SubResource("ShaderMaterial_1ivk4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
