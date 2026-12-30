@@ -1,0 +1,13 @@
+[gd_resource type="Environment" format=3 uid="uid://b7v8t42smb2jx"]
+
+[resource]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.34901962, 0.4509804, 0.6, 1)
+ambient_light_energy = 0.1
+tonemap_mode = 3
+ssao_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_min_cell_size = 0.1
+sdfgi_energy = 2.0

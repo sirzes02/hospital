@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bsonpror4mw5y"]
+
+[ext_resource type="PackedScene" uid="uid://cqvkjeotl2csm" path="res://src/world/room.tscn" id="1_46gat"]
+[ext_resource type="Environment" uid="uid://b7v8t42smb2jx" path="res://src/world/night.tres" id="1_lvdjk"]
+[ext_resource type="PackedScene" uid="uid://4hmj1uhakalw" path="res://src/world/corridor.tscn" id="1_sdxrm"]
+[ext_resource type="PackedScene" uid="uid://db4a001opu1vf" path="res://src/player/player.tscn" id="4_tk50n"]
+
+[node name="Hospital" type="Node3D" unique_id=1132350210]
+
+[node name="Corridor" parent="." unique_id=184335938 instance=ExtResource("1_sdxrm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 0)
+
+[node name="RoomA" parent="." unique_id=1667919558 instance=ExtResource("1_46gat")]
+
+[node name="Night" type="WorldEnvironment" parent="." unique_id=537533896]
+environment = ExtResource("1_lvdjk")
+
+[node name="RoomB" parent="." unique_id=706386471 instance=ExtResource("1_46gat")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.8, 0, 0)
+
+[node name="Player" parent="." unique_id=745644759 instance=ExtResource("4_tk50n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)

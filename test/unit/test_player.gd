@@ -1,7 +1,6 @@
 extends GutTest
 
 const PLAYER_SCENE: String = "res://src/player/player.tscn"
-const ROOM_SCENE: String = "res://src/world/room.tscn"
 
 var player: Player
 
@@ -56,15 +55,3 @@ func test_the_head_does_not_turn_over() -> void:
 	player.look(Vector2(0.0, -10000.0))
 	var head: Node3D = player.get_node("Head")
 	assert_almost_eq(head.rotation.x, Player.MAX_PITCH, 0.0001)
-
-
-func test_the_room_has_a_player_that_stays_on_the_floor() -> void:
-	var room: Node3D = (load(ROOM_SCENE) as PackedScene).instantiate()
-	add_child_autofree(room)
-	var inside: Player = room.get_node_or_null("Player")
-	assert_not_null(inside, "Put player.tscn inside room.tscn")
-	if inside == null:
-		return
-	await wait_physics_frames(60)
-	assert_true(inside.is_on_floor())
-	assert_almost_eq(inside.position.y, 0.0, 0.05)
