@@ -52,6 +52,6 @@ Do not add exercises or questions about the lesson at the end. Installs are give
 
 ## Where we are (2026-12-30)
 
-The project is set up. Godot is empty, as a new project. Next, lesson 1, made by Santi from zero.
+The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Done: the floor and the north wall.
 
 Update this section when a lesson is committed.

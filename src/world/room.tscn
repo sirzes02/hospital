@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cqvkjeotl2csm"]
+
+[node name="Room" type="Node3D" unique_id=1667919558]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=928022094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(8, 0.2, 10)
+
+[node name="WallNorth" type="CSGBox3D" parent="." unique_id=831375147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.1)
+use_collision = true
+size = Vector3(8, 3, 0.2)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=534136308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2039284823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
