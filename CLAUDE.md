@@ -52,7 +52,7 @@ Do not add exercises or questions about the lesson at the end. Installs are give
 
 ## Where we are (2026-12-30)
 
-The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Done: the closed room, and a player that walks. Next: the flashlight and the night, then GUT, then a first model.
+The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Lesson 1 is done: the closed room, the player, the flashlight and 16 tests. Next: a first model, a bed for the room.
 Santi looks forward to using real models (phase 3).
 
 Update this section when a lesson is committed.

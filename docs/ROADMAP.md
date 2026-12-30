@@ -7,7 +7,7 @@ Mark one when its code and tests are done. The order may change when we reach th
 
 At the end: a gray room to walk through with a flashlight.
 
-- [ ] 1. Room, player and flashlight: scenes, nodes, CSG, Input Map, `CharacterBody3D`, `SpotLight3D`, GUT and the first tests
+- [x] 1. Room, player and flashlight: scenes, nodes, CSG, Input Map, `CharacterBody3D`, `SpotLight3D`, GUT and the first tests
 - [ ] 2. Battery on the screen: signals, `Control` nodes, resources
 - [ ] 3. Doors: `RayCast3D`, `Area3D`, tweens, an interface to interact
 - [ ] 4. Corridor and rooms: scenes inside scenes, `GridMap` or modules, collision layers

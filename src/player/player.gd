@@ -10,6 +10,7 @@ const MOUSE_SENSITIVITY: float = 0.002
 const MAX_PITCH: float = deg_to_rad(85.0)
 
 @onready var _head: Node3D = $Head
+@onready var _flashlight: Flashlight = $Head/Flashlight
 
 
 func _ready() -> void:
@@ -20,6 +21,8 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		look(event.relative)
+	elif event.is_action_pressed("toggle_flashlight"):
+		_flashlight.toggle()
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:

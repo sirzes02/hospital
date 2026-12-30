@@ -3,6 +3,13 @@
 [ext_resource type="Material" uid="uid://ct83erea5xg7w" path="res://src/world/concrete.tres" id="1_biyb1"]
 [ext_resource type="PackedScene" uid="uid://db4a001opu1vf" path="res://src/player/player.tscn" id="2_cr3vi"]
 
+[sub_resource type="Environment" id="Environment_4anbu"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.34901962, 0.4509804, 0.6, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 3
+
 [node name="Room" type="Node3D" unique_id=1667919558]
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=928022094]
@@ -41,11 +48,6 @@ use_collision = true
 size = Vector3(8, 0.2, 10)
 material = ExtResource("1_biyb1")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2039284823]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
-shadow_enabled = true
-omni_range = 8.0
-
 [node name="Pillar" type="CSGBox3D" parent="." unique_id=1177285413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.5, -1.5)
 use_collision = true
@@ -54,3 +56,6 @@ material = ExtResource("1_biyb1")
 
 [node name="Player" parent="." unique_id=745644759 instance=ExtResource("2_cr3vi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
+
+[node name="Night" type="WorldEnvironment" parent="." unique_id=1944807693]
+environment = SubResource("Environment_4anbu")
