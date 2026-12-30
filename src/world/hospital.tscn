@@ -6,6 +6,22 @@
 [ext_resource type="PackedScene" uid="uid://db4a001opu1vf" path="res://src/player/player.tscn" id="4_tk50n"]
 [ext_resource type="Script" uid="uid://c0tdk5ysm0ey6" path="res://src/world/decay.gd" id="5_l1jin"]
 [ext_resource type="Material" uid="uid://bbw4jp05d15ev" path="res://src/world/plaster/plaster.tres" id="6_wtjd8"]
+[ext_resource type="Shader" uid="uid://0q1sy3d2g5yq" path="res://src/world/mist/mist.gdshader" id="7_wtjd8"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_h8cil"]
+frequency = 0.04
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_h8cil"]
+noise = SubResource("FastNoiseLite_h8cil")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l1jin"]
+shader = ExtResource("7_wtjd8")
+shader_parameter/color = Color(0.75, 0.85, 0.9, 1)
+shader_parameter/density = 4.0
+shader_parameter/height = 0.6
+shader_parameter/cloud_meters = 4.0
+shader_parameter/clouds = SubResource("NoiseTexture3D_h8cil")
 
 [node name="Hospital" type="Node3D" unique_id=1132350210]
 
@@ -26,3 +42,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)
 [node name="Decay" type="Node" parent="." unique_id=1654999988]
 script = ExtResource("5_l1jin")
 material = ExtResource("6_wtjd8")
+
+[node name="Mist" type="FogVolume" parent="." unique_id=693935528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.5, 0)
+size = Vector3(19, 1, 10.4)
+material = SubResource("ShaderMaterial_l1jin")

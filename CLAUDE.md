@@ -60,6 +60,7 @@ stains, and the flashlight is held low so that the shadows climb the walls. Less
 down them with the time (`Decay`). Lesson 8: a
 curtain next to the bed, moved by its shader. Lesson 9: `Lens`, the effects of the
 camera, worse with less battery. Phase 2 is done. Lesson 10: real models, a
-nightstand with a medical box, crutches, and a wheelchair in the corridor. Next, lesson 11: volumetric fog.
+nightstand with a medical box, crutches, and a wheelchair in the corridor. Lesson 11: volumetric
+fog, and a mist on the floor with its own fog shader. Next, lesson 12: sound (steps, the hum of the lamp, echo).
 
 Update this section when a lesson is committed.

@@ -11,3 +11,7 @@ sdfgi_enabled = true
 sdfgi_use_occlusion = true
 sdfgi_min_cell_size = 0.1
 sdfgi_energy = 2.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.03
+volumetric_fog_length = 16.0
+volumetric_fog_temporal_reprojection_amount = 0.5

@@ -27,7 +27,7 @@ At the end: the gray room is no longer gray.
 At the end: one room that looks like the finished game.
 
 - [x] 10. Models and textures: import of glTF, scale, materials, collisions, credits
-- [ ] 11. Light: shadows, volumetric fog, SDFGI, exposure, decals
+- [x] 11. Light: shadows, volumetric fog, SDFGI, exposure
 - [ ] 12. Sound: 3D audio, buses, reverb, steps for each floor
 
 ## Phase 4: the monster
@@ -43,7 +43,7 @@ At the end: something that looks for you.
 
 At the end: something to send to a friend.
 
-- [ ] 17. Keys, notes and the way out
+- [ ] 17. Keys, notes and the way out, marks on the walls with decals
 - [ ] 18. Menus, options and saved games
 - [ ] 19. Measuring and making it faster: the profiler, occlusion, LOD
 - [ ] 20. Exporting for macOS, Windows and Linux
