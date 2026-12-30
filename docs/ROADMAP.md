@@ -26,7 +26,7 @@ At the end: the gray room is no longer gray.
 
 At the end: one room that looks like the finished game.
 
-- [ ] 10. Models and textures: import of glTF, scale, materials, collisions, credits
+- [x] 10. Models and textures: import of glTF, scale, materials, collisions, credits
 - [ ] 11. Light: shadows, volumetric fog, SDFGI, exposure, decals
 - [ ] 12. Sound: 3D audio, buses, reverb, steps for each floor
 

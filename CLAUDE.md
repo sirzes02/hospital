@@ -59,6 +59,7 @@ its own shader, is done too. Lesson 6 too: the walls are old plaster with damp
 stains, and the flashlight is held low so that the shadows climb the walls. Lesson 7: rust runs
 down them with the time (`Decay`). Lesson 8: a
 curtain next to the bed, moved by its shader. Lesson 9: `Lens`, the effects of the
-camera, worse with less battery. Phase 2 is done. Next, lesson 10: real models for the room.
+camera, worse with less battery. Phase 2 is done. Lesson 10: real models, a
+nightstand with a medical box, crutches, and a wheelchair in the corridor. Next, lesson 11: volumetric fog.
 
 Update this section when a lesson is committed.

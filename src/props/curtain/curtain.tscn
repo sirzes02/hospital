@@ -37,6 +37,7 @@ bottom_radius = 0.015
 height = 2.4
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_gh6aw"]
+material = SubResource("StandardMaterial3D_gh6aw")
 top_radius = 0.015
 bottom_radius = 0.015
 height = 0.7

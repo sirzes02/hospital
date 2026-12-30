@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://b8rd8jshjxvuo" path="res://src/props/bed/bed.tscn" id="3_slnbr"]
 [ext_resource type="PackedScene" uid="uid://bm5raqno1jks3" path="res://src/world/door/door.tscn" id="4_5bwnd"]
 [ext_resource type="PackedScene" uid="uid://3xmblci2vm4l" path="res://src/props/curtain/curtain.tscn" id="4_c3cmq"]
+[ext_resource type="PackedScene" uid="uid://d0x0u1arwig2" path="res://src/props/nightstand/nightstand.tscn" id="5_c3cmq"]
+[ext_resource type="PackedScene" uid="uid://bg70lpuqvdttb" path="res://src/props/crutches/vintage_crutches_01_2k.gltf" id="6_n8vaa"]
 
 [node name="Room" type="Node3D" unique_id=1667919558]
 
@@ -63,3 +65,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.1,
 
 [node name="Curtain" parent="." unique_id=482144109 instance=ExtResource("4_c3cmq")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6, 0, -3.8)
+
+[node name="Nightstand" parent="." unique_id=1677521042 instance=ExtResource("5_c3cmq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -4.7)
+
+[node name="Crutches" parent="." unique_id=927652234 instance=ExtResource("6_n8vaa")]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 3.1, 0, -4.5)
