@@ -52,6 +52,7 @@ Do not add exercises or questions about the lesson at the end. Installs are give
 
 ## Where we are (2026-12-30)
 
-The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Done: the floor and the north wall.
+The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Done: the closed room, with its material.
+Santi looks forward to using real models (phase 3).
 
 Update this section when a lesson is committed.
