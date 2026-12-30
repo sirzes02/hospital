@@ -3,6 +3,7 @@
 [ext_resource type="Material" uid="uid://bbw4jp05d15ev" path="res://src/world/plaster/plaster.tres" id="1_slnbr"]
 [ext_resource type="PackedScene" uid="uid://b8rd8jshjxvuo" path="res://src/props/bed/bed.tscn" id="3_slnbr"]
 [ext_resource type="PackedScene" uid="uid://bm5raqno1jks3" path="res://src/world/door/door.tscn" id="4_5bwnd"]
+[ext_resource type="PackedScene" uid="uid://3xmblci2vm4l" path="res://src/props/curtain/curtain.tscn" id="4_c3cmq"]
 
 [node name="Room" type="Node3D" unique_id=1667919558]
 
@@ -59,3 +60,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -3.9)
 
 [node name="Door" parent="." unique_id=396485115 instance=ExtResource("4_5bwnd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.1, 0, 0.5)
+
+[node name="Curtain" parent="." unique_id=482144109 instance=ExtResource("4_c3cmq")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.6, 0, -3.8)

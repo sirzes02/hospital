@@ -57,7 +57,8 @@ Phase 1 is done (lessons 1 to 4): two rooms, a corridor, doors, the player and a
 model, a bed, is in the rooms, and the light bounces (SDFGI). Lesson 5, a lamp that flickers with
 its own shader, is done too. Lesson 6 too: the walls are old plaster with damp
 stains, and the flashlight is held low so that the shadows climb the walls. Lesson 7: rust runs
-down them with the time (`Decay`). Next, lesson 8: a curtain that moves.
+down them with the time (`Decay`). Lesson 8: a
+curtain next to the bed, moved by its shader. Next, lesson 9: the effects of the camera.
 Santi looks forward to using real models (phase 3).
 
 Update this section when a lesson is committed.

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://3xmblci2vm4l"]
+
+[ext_resource type="Script" uid="uid://cpquxq6m1we0n" path="res://src/props/curtain/curtain.gd" id="1_iwier"]
+[ext_resource type="Shader" uid="uid://b86ecqiwkyayd" path="res://src/props/curtain/curtain.gdshader" id="2_a4il2"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0k8bu"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s4ivx"]
+noise = SubResource("FastNoiseLite_0k8bu")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nttry"]
+render_priority = 0
+shader = ExtResource("2_a4il2")
+shader_parameter/color = Color(0.45, 0.55, 0.5, 1)
+shader_parameter/size = Vector2(2.4, 2.1)
+shader_parameter/folds = 14.0
+shader_parameter/fold_depth = 0.04
+shader_parameter/wind = 0.15
+shader_parameter/stains = SubResource("NoiseTexture2D_s4ivx")
+
+[sub_resource type="QuadMesh" id="QuadMesh_a4il2"]
+material = SubResource("ShaderMaterial_nttry")
+size = Vector2(2.4, 2.1)
+subdivide_width = 200
+subdivide_depth = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gh6aw"]
+albedo_color = Color(0.34901962, 0.34901962, 0.34901962, 1)
+metallic = 0.8
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_a4il2"]
+material = SubResource("StandardMaterial3D_gh6aw")
+top_radius = 0.015
+bottom_radius = 0.015
+height = 2.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gh6aw"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.7
+
+[node name="Curtain" type="Node3D" unique_id=482144109]
+script = ExtResource("1_iwier")
+
+[node name="Cloth" type="MeshInstance3D" parent="." unique_id=571605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+extra_cull_margin = 0.5
+gi_mode = 0
+mesh = SubResource("QuadMesh_a4il2")
+
+[node name="Rail" type="MeshInstance3D" parent="." unique_id=605005119]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 2.31, 0)
+mesh = SubResource("CylinderMesh_a4il2")
+
+[node name="Post" type="MeshInstance3D" parent="." unique_id=1665293098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.18, 2.65, 0)
+mesh = SubResource("CylinderMesh_gh6aw")
