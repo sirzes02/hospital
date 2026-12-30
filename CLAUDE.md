@@ -1,0 +1,57 @@
+# Hospital
+
+A first-person horror game made with Godot 4.8. The goal is to **study Godot, GDScript and shaders**. Claude prepares
+each lesson, and Santi types the code and studies it. Santi knows many languages (C++, Java, Kotlin, Swift): do not
+explain the basics of programming, only what is special here.
+
+Talk to Santi in **Spanish**, informally. Code, comments, docs and commits are in **English**.
+
+## How a lesson works
+
+The same way as in `~/projects/Doom`:
+
+1. **Everything inside Godot is Santi's**: scenes, nodes, scripts, shaders, materials, the Input Map, the project settings
+   and the addons. Claude creates no files there, not even empty ones or repetitive ones. The chat gives small steps, with
+   the names, the values and what each thing is for, and Claude makes them only in its own copy, to check the lesson.
+2. **Scripts and shaders**: Santi creates them in the editor. The chat shows new files whole, with their comments, and
+   only the change for the files that exist.
+3. **Tests**: Santi installs GUT when a lesson gets to it. From then on Claude writes the tests whole in `test/`, the only
+   exception to rule 1, and says so.
+4. **Outside Godot** (`scripts/`, `.github/`, `docs/`, hooks), Claude keeps things working.
+5. When Santi says **"sigamos"**: review what was typed, run `./scripts/check.sh`, and commit the lesson without asking
+   (with its mark in `docs/ROADMAP.md`). Then give the next lesson.
+   - If the tests fail, explain the bug and do not commit: Santi fixes the logic.
+   - Claude fixes tiny slips (format, repeated comments), and says so.
+   - **Commits only. Santi does the pushes.**
+
+Order of the message: result of the review and commit, the files in order with their code, "Lo nuevo de Godot" (short
+points), "Comprobar" (the expected number of tests and what is seen), what was checked, and what comes next.
+
+Before giving a lesson, write it finished in a copy outside the project, and check it there. Every lesson needs a result
+that can be seen.
+
+Do not add exercises or questions about the lesson at the end. Installs are given as commands, never run.
+
+## Conventions
+
+- Typed GDScript: a declaration without a type is an error. The format is that of gdformat (tabs, 100 columns).
+- Scenes, scripts and shaders live together, by part of the game: `src/player/player.tscn`, `src/player/player.gd`.
+- Files and folders in snake_case; classes and nodes in PascalCase; signals in the past (`battery_ran_out`).
+- Calls go down and signals go up: a node does not look for its parent.
+- Keep the rules of the game apart from input and drawing, so that they can be tested.
+- Comments are short and in simple English. `##` documents, `#` explains.
+- Tests go in `test/unit/test_<file>.gd`.
+- Conventional Commits, checked by a hook: `feat(player): walk around the room`.
+- Never edit `addons/gut`. Assets from outside go in `CREDITS.md` with their license.
+
+## Commands
+
+    ./scripts/check.sh     # everything CI checks: format, lint and tests
+    ./scripts/format.sh
+    ./scripts/test.sh
+
+## Where we are (2026-12-30)
+
+The project is set up. Godot is empty, as a new project. Next, lesson 1, made by Santi from zero.
+
+Update this section when a lesson is committed.

@@ -1,0 +1,29 @@
+# Editor settings for every file type (https://editorconfig.org).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# The official style of Godot: gdformat writes it
+[*.{gd,gdshader}]
+indent_style = tab
+max_line_length = 100
+
+[*.{yml,yaml,json}]
+indent_size = 2
+
+# Two trailing spaces are a line break in Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+# Not our code: keep it as published
+[addons/**]
+indent_style = unset
+indent_size = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset

@@ -1,0 +1,15 @@
+# Line endings: the repository always stores LF, and checkouts use LF on every OS. Matches .editorconfig.
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion and no text diffs
+*.png binary
+*.jpg binary
+*.exr binary
+*.hdr binary
+*.glb binary
+*.blend binary
+*.ogg binary
+*.wav binary
+
+# Not our code
+addons/** linguist-vendored

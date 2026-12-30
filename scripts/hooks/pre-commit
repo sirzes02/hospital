@@ -1,0 +1,31 @@
+#!/bin/sh
+# Formats and checks the staged GDScript files of ours.
+
+set -eu
+
+# Git clients do not use the PATH of the terminal
+export PATH="/opt/homebrew/bin:$PATH"
+
+cd "$(git rev-parse --show-toplevel)"
+
+# Split only on newlines (file names may have spaces) and disable globbing
+IFS='
+'
+set -f
+
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACMR -- 'src/*.gd' 'test/*.gd')"
+if [ -z "$STAGED_FILES" ]; then
+    exit 0
+fi
+
+# Formatting would mix in changes that were left out of the commit
+PARTIAL_FILES="$(git diff --name-only -- $STAGED_FILES)"
+if [ -n "$PARTIAL_FILES" ]; then
+    echo "❌ These files have both staged and unstaged changes:" >&2
+    echo "$PARTIAL_FILES" >&2
+    exit 1
+fi
+
+gdformat $STAGED_FILES
+git add -- $STAGED_FILES
+gdlint $STAGED_FILES

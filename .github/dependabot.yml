@@ -1,0 +1,12 @@
+# Keeps the GitHub Actions up to date.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"] # one pull request for all the actions, not one per action
+    commit-message:
+      prefix: ci # matches the commit-msg hook: "ci: bump ..."

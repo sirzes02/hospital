@@ -1,0 +1,12 @@
+# Godot: imported files and caches, made again when the project opens
+.godot/
+/android/
+
+# Exported games and test reports
+/build/
+
+# Original Blender backups
+*.blend1
+
+# Operating systems
+.DS_Store
