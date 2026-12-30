@@ -3,7 +3,12 @@ extends GutTest
 
 func test_every_action_has_a_key() -> void:
 	var actions: Array[StringName] = [
-		&"move_forward", &"move_back", &"move_left", &"move_right", &"toggle_flashlight"
+		&"move_forward",
+		&"move_back",
+		&"move_left",
+		&"move_right",
+		&"toggle_flashlight",
+		&"interact",
 	]
 	for action: StringName in actions:
 		assert_true(InputMap.has_action(action), action)

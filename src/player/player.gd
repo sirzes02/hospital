@@ -11,6 +11,7 @@ const MAX_PITCH: float = deg_to_rad(85.0)
 
 @onready var _head: Node3D = $Head
 @onready var _flashlight: Flashlight = $Head/Flashlight
+@onready var _reach: RayCast3D = $Head/Reach
 
 
 func _ready() -> void:
@@ -23,6 +24,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		look(event.relative)
 	elif event.is_action_pressed("toggle_flashlight"):
 		_flashlight.toggle()
+	elif event.is_action_pressed("interact"):
+		interact()
 	elif event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
@@ -45,6 +48,13 @@ func look(motion: Vector2) -> void:
 	rotate_y(-motion.x * MOUSE_SENSITIVITY)
 	var pitch: float = _head.rotation.x - motion.y * MOUSE_SENSITIVITY
 	_head.rotation.x = clampf(pitch, -MAX_PITCH, MAX_PITCH)
+
+
+## Uses what is in front of the eyes, when it is near and knows how to be used.
+func interact() -> void:
+	var target: Object = _reach.get_collider()
+	if target != null and target.has_method("interact"):
+		target.call("interact")
 
 
 ## From the keys to a velocity in the world, for where the body looks. Forward is -Z.

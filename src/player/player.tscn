@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://db4a001opu1vf"]
 
 [ext_resource type="Script" uid="uid://dmb6gihg4u2e2" path="res://src/player/player.gd" id="1_4anbu"]
-[ext_resource type="PackedScene" uid="uid://bs1dyyyt83ars" path="res://src/ui/hud.tscn" id="2_mf2ua"]
+[ext_resource type="PackedScene" uid="uid://hnn668i7fgp1" path="res://src/ui/hud.tscn" id="2_mf2ua"]
 [ext_resource type="Script" uid="uid://dokfp180bsbme" path="res://src/player/flashlight.gd" id="2_rxibo"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qnmj6"]
@@ -32,5 +32,8 @@ spot_range = 12.0
 spot_angle = 28.0
 script = ExtResource("2_rxibo")
 metadata/_custom_type_script = "uid://dokfp180bsbme"
+
+[node name="Reach" type="RayCast3D" parent="Head" unique_id=268570133]
+target_position = Vector3(0, 0, -1.8)
 
 [connection signal="charge_changed" from="Head/Flashlight" to="Hud" method="show_charge"]

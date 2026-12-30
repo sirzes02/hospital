@@ -9,8 +9,8 @@ At the end: a gray room to walk through with a flashlight.
 
 - [x] 1. Room, player and flashlight: scenes, nodes, CSG, Input Map, `CharacterBody3D`, `SpotLight3D`, GUT and the first tests
 - [x] 2. Battery on the screen: signals, `Control` nodes, resources
-- [ ] 3. Doors: `RayCast3D`, `Area3D`, tweens, an interface to interact
-- [ ] 4. Corridor and rooms: scenes inside scenes, `GridMap` or modules, collision layers
+- [x] 3. Doors: `RayCast3D`, `Area3D`, tweens, an interface to interact
+- [ ] 4. Corridor and rooms: scenes inside scenes, instances, shared resources
 
 ## Phase 2: the first shaders
 
@@ -36,7 +36,7 @@ At the end: something that looks for you.
 
 - [ ] 13. Walking alone: `NavigationRegion3D`, `NavigationAgent3D`
 - [ ] 14. States: patrol, listen, chase, search
-- [ ] 15. Senses: field of view, noise, light
+- [ ] 15. Senses: field of view, noise, light, collision layers
 - [ ] 16. Animation: `AnimationTree`, blending, retargeting
 
 ## Phase 5: a finished game
