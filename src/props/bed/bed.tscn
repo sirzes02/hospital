@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b8rd8jshjxvuo"]
+
+[ext_resource type="PackedScene" uid="uid://ct36idhrpmukr" path="res://src/props/bed/old_bed_frame_2k.gltf" id="1_r4e7t"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u716c"]
+size = Vector3(0.9, 1.2, 2)
+
+[node name="Bed" type="StaticBody3D" unique_id=1949547656]
+
+[node name="Model" parent="." unique_id=385892277 instance=ExtResource("1_r4e7t")]
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=2087363296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_u716c")

@@ -52,7 +52,7 @@ Do not add exercises or questions about the lesson at the end. Installs are give
 
 ## Where we are (2026-12-30)
 
-The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Lesson 1 is done: the closed room, the player, the flashlight and 16 tests. Next: a first model, a bed for the room.
+The project is set up. Lesson 1 goes in small steps, made by Santi from zero. Lesson 1 is done: the closed room, the player, the flashlight and 16 tests. The first model, a bed, is in the room, and the light bounces (SDFGI). Next, lesson 2: the battery on the screen.
 Santi looks forward to using real models (phase 3).
 
 Update this section when a lesson is committed.
