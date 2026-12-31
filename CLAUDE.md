@@ -62,6 +62,9 @@ curtain next to the bed, moved by its shader. Lesson 9: `Lens`, the effects of t
 camera, worse with less battery. Phase 2 is done. Lesson 10: real models, a
 nightstand with a medical box, crutches, and a wheelchair in the corridor. Lesson 11: volumetric
 fog, and a mist on the floor with its own fog shader. Lesson 12: sound, with steps, the hum of the lamp (made by
-`scripts/make_hum.py`) and an echo in each place. Phase 3 is done. Next, lesson 13: the monster walks alone.
+`scripts/make_hum.py`) and an echo in each place. Phase 3 is done. Lesson 13: a
+monster, for now a capsule, walks along a route and opens the doors, which have their own physics layer. After a bake,
+save `walkable.tres` from its menu in the Inspector: saving the scene does not write it. Next, lesson 14: its states
+(patrol, listen, chase, search).
 
 Update this section when a lesson is committed.

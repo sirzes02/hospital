@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://c0tdk5ysm0ey6" path="res://src/world/decay.gd" id="5_l1jin"]
 [ext_resource type="Material" uid="uid://bbw4jp05d15ev" path="res://src/world/plaster/plaster.tres" id="6_wtjd8"]
 [ext_resource type="Shader" uid="uid://0q1sy3d2g5yq" path="res://src/world/mist/mist.gdshader" id="7_wtjd8"]
+[ext_resource type="NavigationMesh" uid="uid://2xqajb0xapv8" path="res://src/world/walkable.tres" id="8_h8cil"]
+[ext_resource type="PackedScene" uid="uid://ua8kruk0ytcf" path="res://src/monster/monster.tscn" id="9_5y3vn"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_h8cil"]
 frequency = 0.04
@@ -25,15 +27,15 @@ shader_parameter/clouds = SubResource("NoiseTexture3D_h8cil")
 
 [node name="Hospital" type="Node3D" unique_id=1132350210]
 
-[node name="Corridor" parent="." unique_id=184335938 instance=ExtResource("1_sdxrm")]
+[node name="Corridor" parent="." unique_id=184335938 groups=["walkable"] instance=ExtResource("1_sdxrm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 0)
 
-[node name="RoomA" parent="." unique_id=1667919558 instance=ExtResource("1_46gat")]
+[node name="RoomA" parent="." unique_id=1667919558 groups=["walkable"] instance=ExtResource("1_46gat")]
 
 [node name="Night" type="WorldEnvironment" parent="." unique_id=537533896]
 environment = ExtResource("1_lvdjk")
 
-[node name="RoomB" parent="." unique_id=706386471 instance=ExtResource("1_46gat")]
+[node name="RoomB" parent="." unique_id=706386471 groups=["walkable"] instance=ExtResource("1_46gat")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.8, 0, 0)
 
 [node name="Player" parent="." unique_id=745644759 instance=ExtResource("4_tk50n")]
@@ -47,3 +49,24 @@ material = ExtResource("6_wtjd8")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.5, 0)
 size = Vector3(19, 1, 10.4)
 material = SubResource("ShaderMaterial_l1jin")
+
+[node name="Walkable" type="NavigationRegion3D" parent="." unique_id=1333709566]
+navigation_mesh = ExtResource("8_h8cil")
+
+[node name="Route" type="Node3D" parent="." unique_id=1551120151]
+
+[node name="CorridorSouth" type="Marker3D" parent="Route" unique_id=101907042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, 4)
+
+[node name="RoomA" type="Marker3D" parent="Route" unique_id=1341586737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 1.5)
+
+[node name="CorridorNorth" type="Marker3D" parent="Route" unique_id=345909735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -2.4)
+
+[node name="RoomB" type="Marker3D" parent="Route" unique_id=1202205620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -2.5)
+
+[node name="Monster" parent="." unique_id=1437724242 node_paths=PackedStringArray("route") instance=ExtResource("9_5y3vn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -2.5)
+route = [NodePath("../Route/CorridorSouth"), NodePath("../Route/RoomA"), NodePath("../Route/CorridorNorth"), NodePath("../Route/RoomB")]

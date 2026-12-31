@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://ua8kruk0ytcf"]
+
+[ext_resource type="Script" uid="uid://dnaklrmd7doip" path="res://src/monster/monster.gd" id="1_aj8g2"]
+[ext_resource type="AudioStream" uid="uid://dfqgqqd1vmbjb" path="res://src/player/steps/stone_l2.ogg" id="2_080yn"]
+[ext_resource type="AudioStream" uid="uid://cskpi1otu24bb" path="res://src/player/steps/stone_l1.ogg" id="3_jb8jk"]
+[ext_resource type="AudioStream" uid="uid://b77ccs2cecmja" path="res://src/player/steps/stone_l3.ogg" id="4_4kbvx"]
+[ext_resource type="AudioStream" uid="uid://blgvtk2bt3xvs" path="res://src/player/steps/stone_r1.ogg" id="5_wiq6y"]
+[ext_resource type="AudioStream" uid="uid://cjreodp7n8c8v" path="res://src/player/steps/stone_r2.ogg" id="6_qt2uj"]
+[ext_resource type="AudioStream" uid="uid://848ifhq1xnb5" path="res://src/player/steps/stone_r3.ogg" id="7_d8t4q"]
+[ext_resource type="Script" uid="uid://ehwcvbhylvmj" path="res://src/player/steps/steps.gd" id="8_5nmsg"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_go2lf"]
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_km8r3"]
+albedo_color = Color(0.05, 0.05, 0.05, 1)
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_aj8g2"]
+material = SubResource("StandardMaterial3D_km8r3")
+radius = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jb8jk"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.15, 0.1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_aj8g2"]
+material = SubResource("StandardMaterial3D_jb8jk")
+size = Vector3(0.22, 0.03, 0.04)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g6a7v"]
+random_pitch = 1.0905077
+random_volume_offset_db = 3.0
+streams_count = 6
+stream_0/stream = ExtResource("2_080yn")
+stream_1/stream = ExtResource("3_jb8jk")
+stream_2/stream = ExtResource("4_4kbvx")
+stream_3/stream = ExtResource("5_wiq6y")
+stream_4/stream = ExtResource("6_qt2uj")
+stream_5/stream = ExtResource("7_d8t4q")
+
+[node name="Monster" type="CharacterBody3D" unique_id=1437724242]
+script = ExtResource("1_aj8g2")
+
+[node name="Body" type="CollisionShape3D" parent="." unique_id=29396534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_go2lf")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=160740977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+gi_mode = 0
+mesh = SubResource("CapsuleMesh_aj8g2")
+
+[node name="Eyes" type="MeshInstance3D" parent="." unique_id=180983210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.29)
+gi_mode = 0
+mesh = SubResource("BoxMesh_aj8g2")
+
+[node name="Agent" type="NavigationAgent3D" parent="." unique_id=1190767744]
+path_desired_distance = 0.4
+target_desired_distance = 0.4
+
+[node name="Reach" type="RayCast3D" parent="." unique_id=1604722067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+target_position = Vector3(0, 0, -1.5)
+collision_mask = 2
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="." unique_id=295624704]
+stream = SubResource("AudioStreamRandomizer_g6a7v")
+volume_db = -6.0
+unit_size = 3.0
+pitch_scale = 0.7
+max_distance = 20.0
+max_polyphony = 2
+area_mask = 1
+script = ExtResource("8_5nmsg")
+stride = 0.9

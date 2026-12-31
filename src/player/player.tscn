@@ -28,6 +28,7 @@ stream_4/stream = ExtResource("9_wlj80")
 stream_5/stream = ExtResource("10_6bm8s")
 
 [node name="Player" type="CharacterBody3D" unique_id=745644759]
+collision_mask = 3
 script = ExtResource("1_4anbu")
 
 [node name="Hud" parent="." unique_id=1115817745 instance=ExtResource("2_mf2ua")]
@@ -55,6 +56,7 @@ metadata/_custom_type_script = "uid://dokfp180bsbme"
 
 [node name="Reach" type="RayCast3D" parent="Head" unique_id=268570133]
 target_position = Vector3(0, 0, -1.8)
+collision_mask = 3
 
 [node name="Lens" parent="." unique_id=2111122573 instance=ExtResource("4_244u8")]
 

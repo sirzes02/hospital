@@ -14,6 +14,10 @@ config/name="Hospital"
 run/main_scene="res://src/world/hospital.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://cr2i0cc4ejk70"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2
@@ -157,6 +161,16 @@ interact={
 "script": null
 )]
 }
+
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Doors"
+
+[navigation]
+
+3d/default_cell_size=0.1
+3d/default_cell_height=0.1
 
 [physics]
 
