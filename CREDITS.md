@@ -9,5 +9,6 @@ What was not made for this game, with its license.
 | `src/props/crutches` model | James Ray Cock | [Vintage Crutches 01](https://polyhaven.com/a/vintage_crutches_01), Poly Haven | CC0     |
 | `src/props/nightstand` model | Kirill Sannikov | [Painted Wooden Nightstand](https://polyhaven.com/a/painted_wooden_nightstand), Poly Haven | CC0     |
 | `src/props/medical_box` model | Ulan Cabanilla | [Medical Box](https://polyhaven.com/a/medical_box), Poly Haven | CC0     |
+| `src/player/steps` sounds | Fantozzi, submitted by qubodup | [Fantozzi's Footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone), OpenGameArt | CC0     |
 | `src/world/plaster` textures | Amal Kumar | [Painted Plaster Wall](https://polyhaven.com/a/painted_plaster_wall), Poly Haven | CC0     |
 | `addons/gut`         | Butch Wesley | [GUT 9.7.1](https://github.com/bitwes/Gut)            | MIT     |

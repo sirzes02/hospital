@@ -51,7 +51,7 @@ Do not add exercises or questions about the lesson at the end. Installs are give
     ./scripts/format.sh
     ./scripts/test.sh
 
-## Where we are (2026-12-30)
+## Where we are (2026-12-31)
 
 Phase 1 is done (lessons 1 to 4): two rooms, a corridor, doors, the player and a flashlight with its battery. The first
 model, a bed, is in the rooms, and the light bounces (SDFGI). Lesson 5, a lamp that flickers with
@@ -61,6 +61,7 @@ down them with the time (`Decay`). Lesson 8: a
 curtain next to the bed, moved by its shader. Lesson 9: `Lens`, the effects of the
 camera, worse with less battery. Phase 2 is done. Lesson 10: real models, a
 nightstand with a medical box, crutches, and a wheelchair in the corridor. Lesson 11: volumetric
-fog, and a mist on the floor with its own fog shader. Next, lesson 12: sound (steps, the hum of the lamp, echo).
+fog, and a mist on the floor with its own fog shader. Lesson 12: sound, with steps, the hum of the lamp (made by
+`scripts/make_hum.py`) and an echo in each place. Phase 3 is done. Next, lesson 13: the monster walks alone.
 
 Update this section when a lesson is committed.

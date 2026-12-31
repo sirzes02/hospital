@@ -22,6 +22,22 @@ func test_the_light_and_the_glass_get_the_same_power() -> void:
 		assert_almost_eq(float(glass.get_instance_shader_parameter("power")), power, 0.001)
 
 
+func test_the_hum_gets_the_power_too() -> void:
+	var hum: AudioStreamPlayer3D = lamp.get_node("Hum")
+	for power: float in [0.0, 0.5, 1.0]:
+		lamp.set_power(power)
+		assert_almost_eq(hum.volume_linear, power, 0.001)
+
+
+func test_the_hum_never_ends() -> void:
+	var hum: AudioStreamPlayer3D = lamp.get_node("Hum")
+	assert_true(hum.playing, "Turn on Autoplay")
+	var sound: AudioStreamWAV = hum.stream as AudioStreamWAV
+	assert_not_null(sound, "The Stream of Hum is hum.wav")
+	if sound != null:
+		assert_eq(sound.loop_mode, AudioStreamWAV.LOOP_FORWARD, "Import it with Loop Mode: Forward")
+
+
 func test_the_power_goes_from_0_to_1() -> void:
 	for i: int in 600:
 		assert_between(lamp.power_at(i * 0.1), 0.0, 1.0)

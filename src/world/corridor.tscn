@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://b1nnawuo3jgi7" path="res://src/props/wheelchair/wheelchair.tscn" id="2_80myp"]
 [ext_resource type="PackedScene" uid="uid://cxkvvgqm0n5aj" path="res://src/props/lamp/lamp.tscn" id="2_btae6"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_80myp"]
+size = Vector3(2.4, 3, 10.4)
+
 [node name="Corridor" type="Node3D" unique_id=184335938]
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=452013126]
@@ -35,3 +38,14 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 
 [node name="Lamp" parent="." unique_id=183924753 instance=ExtResource("2_btae6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -4.98)
+
+[node name="Echo" type="Area3D" parent="." unique_id=1093371400]
+audio_bus_override = true
+reverb_bus_enabled = true
+reverb_bus_name = &"Echo"
+reverb_bus_amount = 0.3
+reverb_bus_uniformity = 0.5
+
+[node name="Shape" type="CollisionShape3D" parent="Echo" unique_id=1191553553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_80myp")

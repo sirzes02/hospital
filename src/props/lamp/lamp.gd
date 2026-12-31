@@ -1,6 +1,6 @@
 class_name Lamp
 extends Node3D
-## A lamp that is about to fail. The light and the glass always get the same power.
+## A lamp that is about to fail. The light, the glass and the hum always get the same power.
 
 ## The energy of the light when it works well.
 @export var energy: float = 0.4
@@ -13,6 +13,7 @@ var _time: float = 0.0
 
 @onready var _glass: MeshInstance3D = $Glass
 @onready var _light: OmniLight3D = $Light
+@onready var _hum: AudioStreamPlayer3D = $Hum
 
 
 func _process(delta: float) -> void:
@@ -27,7 +28,8 @@ func power_at(time: float) -> float:
 	return smoothstep(-0.3, -0.1, noise.get_noise_1d(time * speed))
 
 
-## Gives the same power to the light and to the glass.
+## Gives the same power to the light, to the glass and to the hum.
 func set_power(power: float) -> void:
 	_light.light_energy = energy * power
 	_glass.set_instance_shader_parameter("power", power)
+	_hum.volume_linear = power

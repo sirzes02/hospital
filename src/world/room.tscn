@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://d0x0u1arwig2" path="res://src/props/nightstand/nightstand.tscn" id="5_c3cmq"]
 [ext_resource type="PackedScene" uid="uid://bg70lpuqvdttb" path="res://src/props/crutches/vintage_crutches_01_2k.gltf" id="6_n8vaa"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_n8vaa"]
+size = Vector3(8, 3, 10)
+
 [node name="Room" type="Node3D" unique_id=1667919558]
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=928022094]
@@ -71,3 +74,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -4.7)
 
 [node name="Crutches" parent="." unique_id=927652234 instance=ExtResource("6_n8vaa")]
 transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 3.1, 0, -4.5)
+
+[node name="Echo" type="Area3D" parent="." unique_id=584688276]
+audio_bus_override = true
+reverb_bus_enabled = true
+reverb_bus_name = &"Echo"
+reverb_bus_amount = 0.1
+reverb_bus_uniformity = 0.5
+
+[node name="Shape" type="CollisionShape3D" parent="Echo" unique_id=1064310219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_n8vaa")

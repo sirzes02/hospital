@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cub7yptgni61w" path="res://src/props/lamp/lamp.gd" id="1_as80q"]
 [ext_resource type="Shader" uid="uid://c4ngardwotriy" path="res://src/props/lamp/lamp.gdshader" id="1_csggj"]
+[ext_resource type="AudioStream" uid="uid://buv1osnac8ui4" path="res://src/props/lamp/hum.wav" id="3_0inxt"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_0inxt"]
 frequency = 1.0
@@ -41,3 +42,10 @@ light_energy = 0.4
 light_volumetric_fog_energy = 6.0
 shadow_enabled = true
 omni_range = 6.0
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="." unique_id=825195724]
+stream = ExtResource("3_0inxt")
+unit_size = 1.5
+autoplay = true
+max_distance = 12.0
+area_mask = 1

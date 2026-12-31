@@ -28,7 +28,7 @@ At the end: one room that looks like the finished game.
 
 - [x] 10. Models and textures: import of glTF, scale, materials, collisions, credits
 - [x] 11. Light: shadows, volumetric fog, SDFGI, exposure
-- [ ] 12. Sound: 3D audio, buses, reverb, steps for each floor
+- [x] 12. Sound: 3D audio, buses, reverb, steps (one sound for each floor waits for a second floor)
 
 ## Phase 4: the monster
 
