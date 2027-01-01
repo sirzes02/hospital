@@ -51,7 +51,7 @@ Do not add exercises or questions about the lesson at the end. Installs are give
     ./scripts/format.sh
     ./scripts/test.sh
 
-## Where we are (2026-12-31)
+## Where we are (2027-01-01)
 
 Phase 1 is done (lessons 1 to 4): two rooms, a corridor, doors, the player and a flashlight with its battery. The first
 model, a bed, is in the rooms, and the light bounces (SDFGI). Lesson 5, a lamp that flickers with
@@ -64,7 +64,8 @@ nightstand with a medical box, crutches, and a wheelchair in the corridor. Lesso
 fog, and a mist on the floor with its own fog shader. Lesson 12: sound, with steps, the hum of the lamp (made by
 `scripts/make_hum.py`) and an echo in each place. Phase 3 is done. Lesson 13: a
 monster, for now a capsule, walks along a route and opens the doors, which have their own physics layer. After a bake,
-save `walkable.tres` from its menu in the Inspector: saving the scene does not write it. Next, lesson 14: its states
-(patrol, listen, chase, search).
+save `walkable.tres` from its menu in the Inspector: saving the scene does not write it. Lesson 14: its states
+(patrol, listen, chase, search) are in `Mind`, without nodes. It hears the steps, and the player can sneak. Next,
+lesson 15: its senses (sight, the light of the flashlight, the noise of the doors, collision layers).
 
 Update this section when a lesson is committed.

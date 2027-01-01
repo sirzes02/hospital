@@ -55,3 +55,9 @@ func test_the_head_does_not_turn_over() -> void:
 	player.look(Vector2(0.0, -10000.0))
 	var head: Node3D = player.get_node("Head")
 	assert_almost_eq(head.rotation.x, Player.MAX_PITCH, 0.0001)
+
+
+func test_sneaks_slower() -> void:
+	player.is_sneaking = true
+	var velocity: Vector3 = player.walk_velocity(Vector2(0.0, -1.0))
+	assert_almost_eq(velocity.length(), Player.SNEAK_SPEED, 0.001)

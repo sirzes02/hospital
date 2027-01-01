@@ -47,3 +47,18 @@ func test_has_several_sounds_that_change() -> void:
 	for i: int in sounds.streams_count:
 		assert_not_null(sounds.get_stream(i), "The sound %d is empty" % i)
 	assert_gt(sounds.random_pitch_semitones, 0.0)
+
+
+func test_a_soft_step_sounds_less() -> void:
+	watch_signals(steps)
+	steps.walk(steps.stride)
+	var normal: float = steps.volume_linear
+	steps.walk(steps.stride, 0.2)
+	assert_almost_eq(steps.volume_linear, normal * 0.2, 0.001)
+	assert_signal_emitted_with_parameters(steps, "stepped", [0.2])
+
+
+func test_the_player_tells_its_steps() -> void:
+	watch_signals(player)
+	steps.walk(steps.stride)
+	assert_signal_emitted(player, "made_noise", "Connect stepped, of Steps, to the Player")

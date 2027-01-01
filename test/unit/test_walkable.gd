@@ -64,3 +64,9 @@ func _wait_for_the_map() -> void:
 
 func _way(from: Vector3, to: Vector3) -> PackedVector3Array:
 	return NavigationServer3D.map_get_path(hospital.get_world_3d().navigation_map, from, to, true)
+
+
+func test_the_monster_hears_the_player() -> void:
+	var player: Player = hospital.get_node("Player")
+	player.made_noise.emit(monster.global_position, 1.0)
+	assert_eq(monster.mind.state, Mind.State.LISTEN, "Connect made_noise, of Player, to hear")

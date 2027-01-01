@@ -9,6 +9,7 @@ func test_every_action_has_a_key() -> void:
 		&"move_right",
 		&"toggle_flashlight",
 		&"interact",
+		&"sneak",
 	]
 	for action: StringName in actions:
 		assert_true(InputMap.has_action(action), action)

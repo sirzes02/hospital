@@ -69,3 +69,4 @@ script = ExtResource("5_5f2sf")
 
 [connection signal="charge_changed" from="Head/Flashlight" to="Hud" method="show_charge"]
 [connection signal="charge_changed" from="Head/Flashlight" to="Lens" method="show_charge"]
+[connection signal="stepped" from="Steps" to="." method="_on_steps_stepped"]

@@ -70,3 +70,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -2.5)
 [node name="Monster" parent="." unique_id=1437724242 node_paths=PackedStringArray("route") instance=ExtResource("9_5y3vn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, -2.5)
 route = [NodePath("../Route/CorridorSouth"), NodePath("../Route/RoomA"), NodePath("../Route/CorridorNorth"), NodePath("../Route/RoomB")]
+
+[connection signal="made_noise" from="Player" to="Monster" method="hear"]

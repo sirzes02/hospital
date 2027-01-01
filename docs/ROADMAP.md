@@ -35,7 +35,7 @@ At the end: one room that looks like the finished game.
 At the end: something that looks for you.
 
 - [x] 13. Walking alone: `NavigationRegion3D`, `NavigationAgent3D`
-- [ ] 14. States: patrol, listen, chase, search
+- [x] 14. States: patrol, listen, chase, search
 - [ ] 15. Senses: field of view, noise, light, collision layers
 - [ ] 16. Animation: `AnimationTree`, blending, retargeting
 

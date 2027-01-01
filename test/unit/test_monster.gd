@@ -62,3 +62,35 @@ func test_its_steps_sound_deeper_than_ours() -> void:
 	var steps: Steps = monster.get_node("Steps")
 	assert_not_null(steps.stream)
 	assert_lt(steps.pitch_scale, 1.0)
+
+
+func test_hears_a_soft_step_only_from_near() -> void:
+	var far: Vector3 = Vector3(Monster.HEARING * 0.9, 0.0, 0.0)
+	monster.hear(far, Player.SNEAK_LOUDNESS)
+	assert_eq(monster.mind.state, Mind.State.PATROL)
+	monster.hear(far, 1.0)
+	assert_eq(monster.mind.state, Mind.State.LISTEN)
+
+
+func test_a_chase_follows_the_noise() -> void:
+	var agent: NavigationAgent3D = monster.get_node("Agent")
+	monster.hear(Vector3.RIGHT, 1.0)
+	monster.mind.think(Mind.DOUBT_TIME, false)
+	monster.hear(Vector3.RIGHT * 2.0, 1.0)
+	assert_eq(agent.target_position, Vector3.RIGHT * 2.0)
+	monster.hear(Vector3.RIGHT * 3.0, 1.0)
+	assert_eq(agent.target_position, Vector3.RIGHT * 3.0)
+
+
+func test_the_eyes_change_with_what_it_thinks() -> void:
+	var eyes: MeshInstance3D = monster.get_node("Eyes")
+	var glow: StandardMaterial3D = eyes.get_active_material(0)
+	assert_eq(glow.emission, Monster.EYES[Mind.State.PATROL])
+	monster.hear(Vector3.RIGHT, 1.0)
+	assert_eq(glow.emission, Monster.EYES[Mind.State.LISTEN])
+
+
+func test_arrives_although_the_player_is_in_the_way() -> void:
+	# Two bodies with a radius of 0.3 cannot be nearer than 0.6
+	var agent: NavigationAgent3D = monster.get_node("Agent")
+	assert_gt(agent.target_desired_distance, 0.6, "Change Target Desired Distance of Agent")
