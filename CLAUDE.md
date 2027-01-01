@@ -67,6 +67,8 @@ monster, for now a capsule, walks along a route and opens the doors, which have 
 save `walkable.tres` from its menu in the Inspector: saving the scene does not write it. Lesson 14: its states
 (patrol, listen, chase, search) are in `Mind`, without nodes. It hears the steps, and the player can sneak. Lesson 15:
 its senses. `Sight` sees the player from farther with the flashlight on, doors make noise, and everybody has a physics
-layer. It does not catch the player yet, and the doors have no sound. Next, lesson 16: a body with animations.
+layer. It does not catch the player yet, and the doors have no sound. Lesson 16: its body is `Husk`, a scene inherited from
+`zombie.glb`, almost black, with the animations of `moves.glb` by retargeting. The model is heavy (267,000 triangles):
+make it lighter in lesson 19. Phase 4 is done. Next, lesson 17: keys, notes, the way out and decals.
 
 Update this section when a lesson is committed.

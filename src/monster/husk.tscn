@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://b78lm1ogaqiqp"]
+
+[ext_resource type="PackedScene" uid="uid://bfxbujg0bb4u" path="res://src/monster/body/zombie.glb" id="1_0qr8f"]
+[ext_resource type="Script" uid="uid://cpltbedrtx2s3" path="res://src/monster/husk.gd" id="2_21vak"]
+[ext_resource type="Texture2D" uid="uid://dcqib42voc6qo" path="res://src/monster/body/zombie_rig_normal.jpg" id="3_24l4o"]
+[ext_resource type="AnimationLibrary" uid="uid://1rfe114rwm7v" path="res://src/monster/body/moves.glb" id="4_dsjet"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21vak"]
+albedo_color = Color(0.03, 0.03, 0.035, 1)
+metallic_specular = 0.0
+roughness = 0.75
+normal_enabled = true
+normal_texture = ExtResource("3_24l4o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dsjet"]
+albedo_color = Color(0, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.15, 0.1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_24l4o"]
+material = SubResource("StandardMaterial3D_dsjet")
+radius = 0.012
+height = 0.024
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dsjet"]
+animation = &"moves/Idle"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_dsjet"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tahh5"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_dsjet"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dsjet"]
+graph_offset = Vector2(-340, 66)
+nodes/output/position = Vector2(580, 220)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_dsjet")
+nodes/Idle/position = Vector2(-140, 120)
+nodes/Walk/node = SubResource("AnimationNodeAnimation_tahh5")
+nodes/Walk/position = Vector2(-240, 300)
+nodes/Walking/node = SubResource("AnimationNodeBlend2_dsjet")
+nodes/Walking/position = Vector2(220, 140)
+nodes/Pace/node = SubResource("AnimationNodeTimeScale_dsjet")
+nodes/Pace/position = Vector2(-20, 300)
+node_connections = [&"output", 0, &"Walking", &"Walking", 0, &"Idle", &"Walking", 1, &"Pace", &"Pace", 0, &"Walk"]
+
+[node name="Husk" unique_id=1219751463 instance=ExtResource("1_0qr8f")]
+script = ExtResource("2_21vak")
+
+[node name="GeneralSkeleton" parent="Armature" parent_id_path=PackedInt32Array(1089649741) index="0" unique_id=1256623568]
+bones/0/position = Vector3(0.0017891781, 0.88750404, -0.090050705)
+bones/0/rotation = Quaternion(-0.034013752, -0.115946405, -0.0039729206, 0.99266493)
+bones/1/rotation = Quaternion(-0.0008384877, 0.1602615, 0.9797679, -0.11987737)
+bones/2/rotation = Quaternion(0.021529242, 0.9738493, -0.19780582, 0.10966698)
+bones/3/rotation = Quaternion(-0.094825596, 0.8723319, -0.47926027, -0.01884038)
+bones/4/rotation = Quaternion(5.0028802e-08, 1, -2.9802322e-08, 1.8521717e-10)
+bones/5/rotation = Quaternion(0.0009782324, -0.06978259, 0.98770946, 0.13985504)
+bones/6/rotation = Quaternion(-0.054808043, 0.9222007, -0.1502929, -0.35207126)
+bones/7/rotation = Quaternion(0.16369925, 0.79967105, -0.57568985, 0.048064813)
+bones/8/rotation = Quaternion(-7.48477e-08, 1, -2.9802322e-08, 3.438837e-08)
+bones/10/rotation = Quaternion(0.046849947, 0.000108898894, 0.00013003682, 0.99890196)
+bones/11/rotation = Quaternion(0.2912948, 0.0003818789, 0.00033399917, 0.9566332)
+bones/12/rotation = Quaternion(0.6838818, 0.28516188, 0.43792027, -0.5091308)
+bones/13/rotation = Quaternion(0.39298028, 0.8087436, -0.39907175, -0.17956111)
+bones/14/rotation = Quaternion(0.09973343, -0.6887664, 0.21150112, 0.68623716)
+bones/15/rotation = Quaternion(0.07505159, 0.70717573, 0.090247124, 0.69722676)
+bones/16/rotation = Quaternion(-0.093597785, -0.00028639956, -0.0001810253, 0.9956101)
+bones/17/rotation = Quaternion(0.044886153, 0.09420543, -0.018738776, 0.9943639)
+bones/20/rotation = Quaternion(0.7314915, -0.21003446, -0.38534796, -0.52183586)
+bones/21/rotation = Quaternion(-0.34734437, 0.81975216, -0.41869774, 0.17902684)
+bones/22/rotation = Quaternion(0.20719407, 0.5577781, -0.2899889, 0.74957365)
+bones/23/rotation = Quaternion(0.09713389, -0.6995737, -0.09091087, 0.7020661)
+
+[node name="char1" parent="Armature/GeneralSkeleton" index="0" unique_id=651599250]
+material_override = SubResource("StandardMaterial3D_21vak")
+gi_mode = 0
+
+[node name="Head" type="BoneAttachment3D" parent="Armature/GeneralSkeleton" index="1" unique_id=1943770904]
+bone_name = "Head"
+bone_idx = 17
+
+[node name="LeftEye" type="MeshInstance3D" parent="Armature/GeneralSkeleton/Head" index="0" unique_id=556853372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.041, 0.085, 0.072)
+gi_mode = 0
+mesh = SubResource("SphereMesh_24l4o")
+
+[node name="RightEye" type="MeshInstance3D" parent="Armature/GeneralSkeleton/Head" index="1" unique_id=330375775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.041, 0.085, 0.072)
+gi_mode = 0
+mesh = SubResource("SphereMesh_24l4o")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=557430983]
+libraries/moves = ExtResource("4_dsjet")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=215399086]
+tree_root = SubResource("AnimationNodeBlendTree_dsjet")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Walking/blend_amount = 0.0
+parameters/Pace/scale = 1.0

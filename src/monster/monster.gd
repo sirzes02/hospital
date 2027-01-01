@@ -35,13 +35,12 @@ var _rested: float = 0.0
 @onready var _reach: RayCast3D = $Reach
 @onready var _steps: Steps = $Steps
 @onready var _sight: Sight = $Sight
-
-@onready var _glow: StandardMaterial3D = $Eyes.get_active_material(0)
+@onready var _husk: Husk = $Husk
 
 
 func _ready() -> void:
 	mind.state_changed.connect(_on_state_changed)
-	_glow.emission = EYES[mind.state]
+	_husk.glow(EYES[mind.state])
 
 
 func _physics_process(delta: float) -> void:
@@ -72,9 +71,11 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
+	var real: Vector3 = get_real_velocity()
+	var speed: float = Vector2(real.x, real.z).length()
+	_husk.walk(speed, delta)
 	if is_on_floor():
-		var moved: Vector3 = get_real_velocity() * delta
-		_steps.walk(Vector2(moved.x, moved.z).length())
+		_steps.walk(speed * delta)
 
 
 ## A noise, with a loudness from 0 to 1. It hears the loud ones from farther away.
@@ -151,7 +152,7 @@ func _follow_path(speed: float, delta: float) -> Vector3:
 
 
 func _on_state_changed(state: Mind.State) -> void:
-	_glow.emission = EYES[state]
+	_husk.glow(EYES[state])
 	# After a chase it goes back to the stop that it left
 	if state == Mind.State.PATROL and _stop >= 0:
 		_agent.target_position = route[_stop].global_position

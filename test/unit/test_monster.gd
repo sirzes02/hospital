@@ -83,8 +83,8 @@ func test_a_chase_follows_the_noise() -> void:
 
 
 func test_the_eyes_change_with_what_it_thinks() -> void:
-	var eyes: MeshInstance3D = monster.get_node("Eyes")
-	var glow: StandardMaterial3D = eyes.get_active_material(0)
+	var eye: MeshInstance3D = monster.get_node("Husk/Armature/GeneralSkeleton/Head/LeftEye")
+	var glow: StandardMaterial3D = eye.get_active_material(0)
 	assert_eq(glow.emission, Monster.EYES[Mind.State.PATROL])
 	monster.hear(Vector3.RIGHT, 1.0)
 	assert_eq(glow.emission, Monster.EYES[Mind.State.LISTEN])
