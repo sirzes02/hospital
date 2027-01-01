@@ -85,3 +85,15 @@ func test_the_door_of_the_room_covers_a_way_out() -> void:
 	inside.interact()
 	await wait_seconds(0.3)
 	assert_true(space.intersect_ray(way).is_empty(), "Nothing closes the way when it is open")
+
+
+func test_a_door_makes_noise_when_it_is_used() -> void:
+	var player: Player = (load(PLAYER_SCENE) as PackedScene).instantiate()
+	add_child_autofree(player)
+	player.set_physics_process(false)
+	player.rotation.y = -PI / 2.0
+	player.position = Vector3(-1.0, 0.0, 0.5)
+	await wait_physics_frames(3)
+	watch_signals(player)
+	player.interact()
+	assert_signal_emitted(player, "made_noise")

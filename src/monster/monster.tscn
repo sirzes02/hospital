@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://cjreodp7n8c8v" path="res://src/player/steps/stone_r2.ogg" id="6_qt2uj"]
 [ext_resource type="AudioStream" uid="uid://848ifhq1xnb5" path="res://src/player/steps/stone_r3.ogg" id="7_d8t4q"]
 [ext_resource type="Script" uid="uid://ehwcvbhylvmj" path="res://src/player/steps/steps.gd" id="8_5nmsg"]
+[ext_resource type="Script" uid="uid://bu7criug7tv6y" path="res://src/monster/sight.gd" id="9_jb8jk"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_go2lf"]
 radius = 0.3
@@ -42,6 +43,8 @@ stream_4/stream = ExtResource("6_qt2uj")
 stream_5/stream = ExtResource("7_d8t4q")
 
 [node name="Monster" type="CharacterBody3D" unique_id=1437724242]
+collision_layer = 8
+collision_mask = 5
 script = ExtResource("1_aj8g2")
 
 [node name="Body" type="CollisionShape3D" parent="." unique_id=29396534]
@@ -77,3 +80,9 @@ max_polyphony = 2
 area_mask = 1
 script = ExtResource("8_5nmsg")
 stride = 0.9
+
+[node name="Sight" type="RayCast3D" parent="." unique_id=116652567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+enabled = false
+collision_mask = 7
+script = ExtResource("9_jb8jk")

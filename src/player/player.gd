@@ -10,6 +10,10 @@ const WALK_SPEED: float = 2.5
 const SNEAK_SPEED: float = 1.0
 ## The loudness of a step with care. A normal one has 1.
 const SNEAK_LOUDNESS: float = 0.2
+## The loudness of using something, as a door.
+const USE_LOUDNESS: float = 0.8
+## How much it can be seen without the flashlight. With it, 1.
+const DARK_VISIBILITY: float = 0.15
 ## Radians for each pixel of the mouse.
 const MOUSE_SENSITIVITY: float = 0.002
 ## How far up and down the head goes.
@@ -69,6 +73,17 @@ func interact() -> void:
 	var target: Object = _reach.get_collider()
 	if target != null and target.has_method("interact"):
 		target.call("interact")
+		made_noise.emit(_reach.get_collision_point(), USE_LOUDNESS)
+
+
+## How easy it is to see, from 0 to 1. The flashlight gives the player away.
+func visibility() -> float:
+	return 1.0 if _flashlight.visible else DARK_VISIBILITY
+
+
+## Where others have to look to find the face.
+func eyes_position() -> Vector3:
+	return _head.global_position
 
 
 ## From the keys to a velocity in the world, for where the body looks. Forward is -Z.

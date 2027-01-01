@@ -14,15 +14,15 @@ const LISTEN_TIME: float = 4.0
 const SEARCH_TIME: float = 6.0
 
 var state: State = State.PATROL
-## Where the last noise was.
-var noise: Vector3 = Vector3.ZERO
+## Where it heard or saw something for the last time.
+var clue: Vector3 = Vector3.ZERO
 
 var _time: float = 0.0
 
 
 ## Something sounded there.
 func hear(place: Vector3) -> void:
-	noise = place
+	clue = place
 	match state:
 		State.PATROL:
 			_change(State.LISTEN)
@@ -30,6 +30,13 @@ func hear(place: Vector3) -> void:
 			_change(State.CHASE)
 		State.SEARCH:
 			_change(State.CHASE)
+
+
+## Somebody is there, in front of its eyes: it has no doubt.
+func see(place: Vector3) -> void:
+	clue = place
+	if state != State.CHASE:
+		_change(State.CHASE)
 
 
 ## Lets the time pass. It needs to know if the body is already where it was going.

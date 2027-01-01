@@ -1,11 +1,11 @@
 class_name Monster
 extends CharacterBody3D
-## Something that walks around the hospital, and goes after what it hears.
+## Something that walks around the hospital, and goes after what it hears and sees.
 
 ## In meters per second: slower than the player, for now.
 const WALK_SPEED: float = 1.2
-## Almost as fast as the player.
-const CHASE_SPEED: float = 2.3
+## The player can run away, but not by much.
+const CHASE_SPEED: float = 2.0
 ## In radians per second.
 const TURN_SPEED: float = 3.0
 ## How fast it looks around when it searches, in radians per second.
@@ -22,6 +22,8 @@ const EYES: Dictionary[Mind.State, Color] = {
 
 ## Where it goes, in order. After the last one, it starts again.
 @export var route: Array[Marker3D] = []
+## Who it looks for. Without it, the monster is blind.
+@export var prey: Player
 ## How many seconds it stays at each stop.
 @export var rest: float = 3.0
 var mind: Mind = Mind.new()
@@ -32,6 +34,7 @@ var _rested: float = 0.0
 @onready var _agent: NavigationAgent3D = $Agent
 @onready var _reach: RayCast3D = $Reach
 @onready var _steps: Steps = $Steps
+@onready var _sight: Sight = $Sight
 
 @onready var _glow: StandardMaterial3D = $Eyes.get_active_material(0)
 
@@ -46,15 +49,21 @@ func _physics_process(delta: float) -> void:
 	if NavigationServer3D.map_get_iteration_id(_agent.get_navigation_map()) == 0:
 		return
 
-	mind.think(delta, _agent.is_navigation_finished())
+	var sees_prey: bool = _look_for_prey()
+	var arrived: bool = _agent.is_navigation_finished()
+	# It does not search for who it has in front
+	mind.think(delta, arrived and not sees_prey)
 	var walk: Vector3 = Vector3.ZERO
 	match mind.state:
 		Mind.State.PATROL:
 			walk = _patrol(delta)
 		Mind.State.LISTEN:
-			turn(flat_direction(mind.noise), delta)
+			turn(flat_direction(mind.clue), delta)
 		Mind.State.CHASE:
-			walk = _follow_path(CHASE_SPEED, delta)
+			if arrived:
+				turn(flat_direction(mind.clue), delta)
+			else:
+				walk = _follow_path(CHASE_SPEED, delta)
 		Mind.State.SEARCH:
 			rotate_y(SEARCH_SPEED * delta)
 
@@ -112,6 +121,15 @@ func open_door() -> void:
 	var door: Door = _reach.get_collider() as Door
 	if door != null and not door.is_open:
 		door.interact()
+
+
+## Goes after the prey when it sees it. Tells if it does.
+func _look_for_prey() -> bool:
+	if prey == null or not _sight.sees(prey):
+		return false
+	mind.see(prey.global_position)
+	_agent.target_position = mind.clue
+	return true
 
 
 ## Goes to its stop, and rests there before the next one.

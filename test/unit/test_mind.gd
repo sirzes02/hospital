@@ -17,7 +17,7 @@ func test_starts_on_patrol_and_stays_there() -> void:
 func test_one_noise_only_makes_it_listen() -> void:
 	mind.hear(PLACE)
 	assert_eq(mind.state, Mind.State.LISTEN)
-	assert_eq(mind.noise, PLACE)
+	assert_eq(mind.clue, PLACE)
 
 
 func test_who_stops_in_time_is_safe() -> void:
@@ -38,7 +38,7 @@ func test_a_chase_goes_to_the_last_noise() -> void:
 	_start_a_chase()
 	mind.hear(PLACE * 3.0)
 	assert_eq(mind.state, Mind.State.CHASE)
-	assert_eq(mind.noise, PLACE * 3.0)
+	assert_eq(mind.clue, PLACE * 3.0)
 
 
 func test_searches_when_it_arrives_and_then_it_forgets() -> void:
@@ -68,3 +68,12 @@ func _start_a_chase() -> void:
 	mind.hear(PLACE)
 	mind.think(Mind.DOUBT_TIME, false)
 	mind.hear(PLACE)
+
+
+func test_who_it_sees_is_chased_at_once() -> void:
+	watch_signals(mind)
+	mind.see(PLACE)
+	mind.see(PLACE * 2.0)
+	assert_eq(mind.state, Mind.State.CHASE)
+	assert_eq(mind.clue, PLACE * 2.0)
+	assert_signal_emit_count(mind, "state_changed", 1)

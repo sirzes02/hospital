@@ -70,3 +70,15 @@ func test_the_monster_hears_the_player() -> void:
 	var player: Player = hospital.get_node("Player")
 	player.made_noise.emit(monster.global_position, 1.0)
 	assert_eq(monster.mind.state, Mind.State.LISTEN, "Connect made_noise, of Player, to hear")
+
+
+func test_the_monster_knows_who_to_look_for() -> void:
+	assert_eq(monster.prey, hospital.get_node("Player"), "Give the Player to Prey")
+
+
+func test_everybody_has_a_layer() -> void:
+	var player: Player = hospital.get_node("Player")
+	assert_eq(player.collision_layer, 4, "Player: only the layer 3")
+	assert_eq(monster.collision_layer, 8, "Monster: only the layer 4")
+	assert_true(player.get_collision_mask_value(4), "The Player crosses the Monster")
+	assert_true(monster.get_collision_mask_value(3), "The Monster crosses the Player")

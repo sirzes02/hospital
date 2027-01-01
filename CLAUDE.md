@@ -65,7 +65,8 @@ fog, and a mist on the floor with its own fog shader. Lesson 12: sound, with ste
 `scripts/make_hum.py`) and an echo in each place. Phase 3 is done. Lesson 13: a
 monster, for now a capsule, walks along a route and opens the doors, which have their own physics layer. After a bake,
 save `walkable.tres` from its menu in the Inspector: saving the scene does not write it. Lesson 14: its states
-(patrol, listen, chase, search) are in `Mind`, without nodes. It hears the steps, and the player can sneak. Next,
-lesson 15: its senses (sight, the light of the flashlight, the noise of the doors, collision layers).
+(patrol, listen, chase, search) are in `Mind`, without nodes. It hears the steps, and the player can sneak. Lesson 15:
+its senses. `Sight` sees the player from farther with the flashlight on, doors make noise, and everybody has a physics
+layer. It does not catch the player yet, and the doors have no sound. Next, lesson 16: a body with animations.
 
 Update this section when a lesson is committed.

@@ -36,7 +36,7 @@ At the end: something that looks for you.
 
 - [x] 13. Walking alone: `NavigationRegion3D`, `NavigationAgent3D`
 - [x] 14. States: patrol, listen, chase, search
-- [ ] 15. Senses: field of view, noise, light, collision layers
+- [x] 15. Senses: field of view, noise, light, collision layers
 - [ ] 16. Animation: `AnimationTree`, blending, retargeting
 
 ## Phase 5: a finished game
